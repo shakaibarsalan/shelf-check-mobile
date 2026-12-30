@@ -1,6 +1,7 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
+  Alert,
   KeyboardAvoidingView,
   Pressable,
   ScrollView,
@@ -50,8 +51,13 @@ export default function Add() {
 
   const save = async () => {
     setSaving(true);
-    await send(add({ ...typed, barcode: code ?? null })).unwrap();
-    router.dismissAll();
+    try {
+      await send(add({ ...typed, barcode: code ?? null })).unwrap();
+      router.dismissAll();
+    } catch {
+      setSaving(false);
+      Alert.alert("Not saved", "The phone could not write it down. Is it out of space?");
+    }
   };
 
   return (

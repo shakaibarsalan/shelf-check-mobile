@@ -9,7 +9,6 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { AppState } from "react-native";
 import { Provider } from "react-redux";
-import "../background";
 import { checkIfOld, load } from "../store";
 import { store } from "../store/live";
 import { color, font } from "../ui/theme";
