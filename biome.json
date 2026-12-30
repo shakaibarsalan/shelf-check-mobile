@@ -1,14 +1,21 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "files": { "includes": ["src/**", "tests/**", "scripts/**", "evals/**", "*.json", "!package-lock.json"] },
-  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "files": {
+    "includes": ["src/**", "tests/**", "scripts/**", "evals/**", "*.json", "!package-lock.json", "!ios", "!android"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 120
+  },
   "linter": {
     "rules": {
       "preset": "recommended",
       "correctness": {
         "noReactNativeRawText": {
           "level": "error",
-          "options": { "skip": ["Small", "Body", "Title", "Label", "NativeTabs.Trigger.Label"] }
+          "options": {
+            "skip": ["Small", "Body", "Title", "Label", "NativeTabs.Trigger.Label"]
+          }
         }
       }
     }
