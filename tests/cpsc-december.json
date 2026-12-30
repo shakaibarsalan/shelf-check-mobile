@@ -1,0 +1,256 @@
+[
+  {
+    "RecallID": 11116,
+    "RecallNumber": "27141",
+    "RecallDate": "2026-12-17T00:00:00",
+    "Description": "This recall involves DWA11060 and DWA11080 10\u201d diameter circular saw blades manufactured on or before September 16, 2026. The recalled blades are used on table saws and miter saws. The DWA11080 model blade includes 80 carbide teeth and the packaging advertised using the blades for \u201cfine finish\u201d cutting of hardwood, softwood, trim, sheet goods, melamine, non-ferrous metal, plastics and laminate flooring. The DWA11060 model blade includes 60 carbide teeth and the packaging advertised using the blades for \u201cfinish\u201d cutting of hardwood, softwood, trim, sheet goods and melamine. The recalled products are either black with yellow and black printing or yellow with black printing. The recalled DWA11060 and DWA11080 blades were both sold as stand-alone products and in addition, the DWA11060 blades were included in multi-blade combination packs with model number DWA110CMB. All recalled saw blades are marked with the model number \u201cDWA11060\u201d or \u201cDWA11080\u201d and some recalled saw blades have a date code stamped near the arbor hole in the format \u201c2026-Week Number-77.\u201d All blades with model number DWA11060 or DWA11080 and no date code, or a date code with a Week Number less than or equal to 37 are included in the recall.",
+    "URL": "https://www.cpsc.gov/Recalls/2027/Black-Decker-Recalls-Over-One-Million-of-Certain-DEWALT-10-Circular-Saw-Blades-Due-to-Risk-of-Serious-Injury-from-Puncture-and-Laceration-Hazards",
+    "Title": "Black & Decker Recalls Over One Million of Certain DEWALT 10\u201d Circular Saw Blades Due to Risk of Serious Injury from Puncture and Laceration Hazards",
+    "ConsumerContact": "Black & Decker toll-free at 800-990-6421 from 8 a.m. to 6 p.m. ET Monday through Friday, email at recall@sbdinc.com or online at https://support.dewalt.com/hc/en-us/p/sawblades_recall or www.dewalt.com and click on \u201cRecall Information\u201d for more information.",
+    "LastPublishDate": "2026-12-17T00:00:00",
+    "Products": [
+      {
+        "Name": "DEWALT DWA11060 and DWA11080 10\u201d Circular Saw Blades",
+        "Description": "",
+        "Model": "",
+        "Type": "Circular Saws",
+        "CategoryID": "1883",
+        "NumberOfUnits": "About 1,132,410 (In addition, about 115,580 in Canada)"
+      }
+    ],
+    "Inconjunctions": [
+      {
+        "URL": "https://recalls-rappels.canada.ca/en/alert-recall/dewalt-circular-saw-blades-recalled-due-puncture-and-laceration-hazards"
+      }
+    ],
+    "Images": [
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/Black1.jpg",
+        "Caption": "Recalled DWA11080 DEWALT Circular Saw Blade, Black Version"
+      },
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/Black2.jpg",
+        "Caption": "Recalled DWA11080 DEWALT Circular Saw Blade, Yellow Version"
+      },
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/Black3.jpg",
+        "Caption": "Recalled DWA11060 DEWALT Circular Saw Blade, Black Version"
+      },
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/Black4.jpg",
+        "Caption": "Recalled DWA11060 DEWALT Circular Saw Blade, Yellow Version"
+      },
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/Black5.png",
+        "Caption": "Location of Date Code Marking on Rear of Blade Near the Arbor Hole, if Present"
+      }
+    ],
+    "Injuries": [
+      {
+        "Name": "Black & Decker has received 35 reports of detached teeth on the recalled saw blades, including seven consumers hit by detached saw blade teeth. Four consumers received medical treatment for injuries to their head, face or eye, including two consumers whose wounds required stitches and one consumer who experienced permanent vision loss."
+      }
+    ],
+    "Manufacturers": [],
+    "Retailers": [
+      {
+        "Name": "Sold At:\nLowe\u2019s, Ace Hardware, The Home Depot and other stores nationwide and online at lowes.com, amazon.com, acehardware.com, homedepot.com and other stores from August 2021 through October 2026 for between $39 and $50.",
+        "CompanyID": ""
+      }
+    ],
+    "Importers": [
+      {
+        "Name": "Black & Decker (U.S.) Inc., of Towson, Maryland",
+        "CompanyID": ""
+      }
+    ],
+    "Distributors": [],
+    "SoldAtLabel": null,
+    "ManufacturerCountries": [
+      {
+        "Country": "Vietnam"
+      }
+    ],
+    "ProductUPCs": [],
+    "Hazards": [
+      {
+        "Name": "The saw blade teeth can detach during use, posing a risk of puncture and laceration hazards from impacts by detached pieces.",
+        "HazardType": "",
+        "HazardTypeID": ""
+      }
+    ],
+    "Remedies": [
+      {
+        "Name": "Consumers should stop using the recalled saw blades immediately and call or email Black & Decker for a prepaid shipping label to return the recalled product for a full refund. Consumers will be asked to provide their full name, email address, mailing address, model and quantity of recalled saw blade(s) and a receipt photo (if available). A receipt is not required to participate in the recall."
+      }
+    ],
+    "RemedyOptions": [
+      {
+        "Option": "Refund"
+      }
+    ]
+  },
+  {
+    "RecallID": 11090,
+    "RecallNumber": "27125",
+    "RecallDate": "2026-12-10T00:00:00",
+    "Description": "This recall involves Coleman Dual Fuel 2 Burner Camping Stove Model 424, Coleman Single Fuel 2 Burner Camping Stove Model 425, and the Valve/Generator replacement parts (4126601 and 4246601) used with models 424 and 425. The stoves consist of a metal case with a carrying handle and a removable external fuel tank assembly which attaches to the front of the stove. Model numbers 424 or 425 can be found on the label on the front of the stoves. ",
+    "URL": "https://cpsc.gov/Recalls/2027/Coleman-Recalls-Camping-Stoves-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-and-Burn-Hazards",
+    "Title": "Coleman Recalls Camping Stoves Due to Risk of Serious Injury or Death from Fire and Burn Hazards",
+    "ConsumerContact": "The Coleman Company toll-free at 800-835-3278 from 9 a.m. to 5 p.m. ET Monday through Friday by email at www.coleman.com/support/contact-us, or online at https://recall.coleman.com or www.coleman.com and click on \u201cRecalls and Safety Information\u201d at the bottom of the page.  ",
+    "LastPublishDate": "2026-12-10T00:00:00",
+    "Products": [
+      {
+        "Name": "Coleman 424 Dual Fuel and 425 Single Fuel 2 Burner Camping Stoves",
+        "Description": "",
+        "Model": "",
+        "Type": "Portable Gasoline Cooking Stoves/grills",
+        "CategoryID": "1345",
+        "NumberOfUnits": "About 2,122 (In addition, about 3,704 were sold in Canada)"
+      }
+    ],
+    "Inconjunctions": [
+      {
+        "URL": "https://recalls-rappels.canada.ca/en/alert-recall/coleman-424-dual-fuel-and-425-single-fuel-2-burner-camping-stoves-recalled-due-burn"
+      }
+    ],
+    "Images": [
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/Coleman1.png",
+        "Caption": "Recalled Coleman Dual Fuel 2-Burner Camping Stove in metal case"
+      },
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/Coleman2.png",
+        "Caption": "Recalled Coleman Dual Fuel 2 Burner Camping Stove (valve assembly circled)"
+      },
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/Coleman3.png",
+        "Caption": "Recalled Coleman 2 Burner Camping Stove, model number 424"
+      },
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/Coleman4.png",
+        "Caption": "Recalled Coleman 2 Burner Camping Stove, model number 425"
+      }
+    ],
+    "Injuries": [
+      {
+        "Name": "The firm received 69 reports of fuel leaks, including 32 fires. No injuries were reported."
+      }
+    ],
+    "Manufacturers": [
+      {
+        "Name": "The Coleman Company, Inc., of Wichita, Kansas",
+        "CompanyID": ""
+      }
+    ],
+    "Retailers": [
+      {
+        "Name": "Sold At:\nRecreational Equipment Inc. (REI), True Value and Sportsman\u2019s Warehouse and other recreational and sporting goods stores and on-line at coleman.com from January 2024 through October 2026 for about $190.",
+        "CompanyID": ""
+      }
+    ],
+    "Importers": [],
+    "Distributors": [],
+    "SoldAtLabel": null,
+    "ManufacturerCountries": [
+      {
+        "Country": "United States"
+      }
+    ],
+    "ProductUPCs": [],
+    "Hazards": [
+      {
+        "Name": "The valve assembly within the fuel tank on the recalled stoves can fail to operate properly and enable excess fuel around the stove burners, posing a risk of serious injury or death from fire and burn hazards.",
+        "HazardType": "",
+        "HazardTypeID": ""
+      }
+    ],
+    "Remedies": [
+      {
+        "Name": "Consumers should stop using the recalled Coleman 2 Burner Camping Stoves immediately and register at https://recall.coleman.com/ to participate in the recall. Consumers can either request a free repair kit with instructions to repair the stove themselves or receive a prepaid shipping label to ship the recalled stove tank and valve assembly to the firm for a free repair."
+      }
+    ],
+    "RemedyOptions": [
+      {
+        "Option": "Repair"
+      }
+    ]
+  },
+  {
+    "RecallID": 11088,
+    "RecallNumber": "27133",
+    "RecallDate": "2026-12-10T00:00:00",
+    "Description": "This recall involves the recalled \u201cI Spy a Fly!\u201d board books showing a green frog with orange netting on the front cover below the book title. The final page shows an image of a purple fly with four iridescent plastic wings. The recalled books were sold with ISBN: 9781836422594 or 9781836427131, which can be found below the barcode on the back cover of the book.",
+    "URL": "https://cpsc.gov/Recalls/2027/Make-Believe-Ideas-Recalls-I-Spy-a-Fly-Board-Books-Due-to-Choking-Hazard",
+    "Title": "Make Believe Ideas Recalls \u2018I Spy a Fly!\u2019 Board Books Due to Choking Hazard",
+    "ConsumerContact": "Make Believe Ideas at 888-919-3919 from 5:00 a.m. to 12:00 p.m. ET Monday through Friday or by voicemail, email at ispy@makebelieveideas.com, or online at https://www.makebelieveideas.co.uk/en-us/pages/i-spy-a-fly-product-recall, or www.makebelieveideas.com and click on \u201cProduct Recall\u201d under \u201cHelp\u201d at the top of the page.",
+    "LastPublishDate": "2026-12-10T00:00:00",
+    "Products": [
+      {
+        "Name": "\u201cI Spy a Fly!\u201d board books",
+        "Description": "",
+        "Model": "",
+        "Type": "Books, Magazines, Albums",
+        "CategoryID": "1170",
+        "NumberOfUnits": "About 17,200"
+      }
+    ],
+    "Inconjunctions": [],
+    "Images": [
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/MakeBel1.png",
+        "Caption": "Front Cover of the Recalled \"I Spy a Fly!\" Board Book"
+      },
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/MakeBel2.png",
+        "Caption": "Back Cover of the Recalled \"I Spy a Fly!\" Board Book showing the ISBN location"
+      },
+      {
+        "URL": "https://www.cpsc.gov/s3fs-public/MakeBel3.jpg",
+        "Caption": "Last Page of the Recalled \"I Spy a Fly!\" Board Book Showing the Wings of the Fly"
+      }
+    ],
+    "Injuries": [
+      {
+        "Name": "None reported"
+      }
+    ],
+    "Manufacturers": [
+      {
+        "Name": "Make Believe Ideas Ltd., of United Kingdom",
+        "CompanyID": ""
+      }
+    ],
+    "Retailers": [
+      {
+        "Name": "Sold At:\nScholastic, I55 Fundraising, Marshalls, TJ Maxx, Literati, independent bookstores nationwide, and online at https://www.makebelieveideas.com and Amazon from October 2024 through July 2026 for about $9.",
+        "CompanyID": ""
+      }
+    ],
+    "Importers": [],
+    "Distributors": [],
+    "SoldAtLabel": null,
+    "ManufacturerCountries": [
+      {
+        "Country": "China"
+      }
+    ],
+    "ProductUPCs": [],
+    "Hazards": [
+      {
+        "Name": "The fly\u2019s wings on the last page of the recalled books can detach when pulled, posing a choking hazard to small children.",
+        "HazardType": "",
+        "HazardTypeID": ""
+      }
+    ],
+    "Remedies": [
+      {
+        "Name": "Consumers should stop using the recalled books immediately and contact Make Believe Ideas to receive a full refund. Consumers should pull the wings off the book\u2019s last page, cut each wing into four pieces, take a photo of the 16 pieces, on or adjacent to the last page of the book before disposing of the pieces in a bin that is inaccessible to children, and submit those photos as confirmation of destruction before a full refund will be issued. Removing the wings from the book permanently eliminates the potential hazard from the book."
+      }
+    ],
+    "RemedyOptions": [
+      {
+        "Option": "Refund"
+      }
+    ]
+  }
+]
