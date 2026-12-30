@@ -11,6 +11,7 @@ import { AppState } from "react-native";
 import { Provider } from "react-redux";
 import { checkIfOld, load } from "../store";
 import { store } from "../store/live";
+import { headerColor } from "../ui/header";
 import { color, font } from "../ui/theme";
 
 SplashScreen.preventAutoHideAsync();
@@ -54,6 +55,7 @@ export default function Root() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
+          ...headerColor,
           headerTintColor: color.blue,
           headerTitleStyle: { fontFamily: font.semi, color: color.ink },
           headerBackButtonDisplayMode: "minimal",

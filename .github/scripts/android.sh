@@ -20,6 +20,9 @@ shows() { # shows <file name> <text>
   exit 1
 }
 
+# On these small machines the emulator's own launcher sometimes hangs, and its dialog would cover the app.
+adb shell settings put global hide_error_dialogs 1
+
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 adb shell am start -W -n "$app/.MainActivity"
 shows home "Nothing on the list yet"
