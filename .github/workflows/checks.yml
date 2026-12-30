@@ -1,0 +1,77 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run notices
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Measure how many recalled products are found
+        run: npm run --silent eval | tee -a "$GITHUB_STEP_SUMMARY"
+
+  android:
+    # A release build, installed on an emulator and used there.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { EXPO_NO_TELEMETRY: 1 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm ci
+      - run: npm run notices
+      - run: npx expo prebuild --platform android --no-install
+      - name: Build the release
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,x86_64
+      - name: Let the emulator use the hardware
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Use it on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: true
+          script: bash .github/scripts/android.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            screens/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, android]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: android }
+      - run: |
+          mv android/app/build/outputs/apk/release/app-release.apk shelf-check.apk
+          gh release create "$GITHUB_REF_NAME" shelf-check.apk --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
+            --notes "The Android app, to install by hand. It is signed with a debug key, so it is for trying out and not for a store."
+        env: { GH_TOKEN: "${{ github.token }}" }
