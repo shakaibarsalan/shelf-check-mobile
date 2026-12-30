@@ -1,13 +1,13 @@
 import { FlashList } from "@shopify/flash-list";
-import { Link, router } from "expo-router";
+import { router } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { Linking, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
+import { Linking, RefreshControl, StyleSheet, Text, View } from "react-native";
 import about from "../../../../assets/data/about.json";
 import { checkInBackground } from "../../../background";
 import { type Item, statusOf } from "../../../data/home";
 import { check, inOrder, useSend, useStore } from "../../../store";
 import { type Allowed, askToTell, mayTell } from "../../../tell";
-import { Body, Button, Card, Hole, Icon, Small, Title } from "../../../ui/parts";
+import { Body, Button, Card, Go, Hole, Icon, Small, Title } from "../../../ui/parts";
 import { color, font, look } from "../../../ui/theme";
 import { dayOf, statusLine, summary, whenOf } from "../../../ui/words";
 
@@ -24,6 +24,8 @@ export default function AtHome() {
       renderItem={({ item }) => <Row item={item} />}
       ItemSeparatorComponent={Gap}
       contentInsetAdjustmentBehavior="automatic"
+      // A new thing goes on top and must be seen. The default would keep the old rows still and hide it.
+      maintainVisibleContentPosition={{ disabled: true }}
       contentContainerStyle={styles.list}
       refreshControl={
         <RefreshControl refreshing={checking} onRefresh={() => void send(check())} tintColor={color.blue} />
@@ -55,19 +57,17 @@ function Row({ item }: { item: Item }) {
   const status = statusOf(item.matches);
   const detail = [item.brand, item.model].filter(Boolean).join(" ");
   return (
-    <Link href={{ pathname: "/item/[id]", params: { id: item.id } }} asChild>
-      <Pressable accessibilityRole="link" style={({ pressed }) => [styles.row, pressed && { opacity: 0.6 }]}>
-        <Hole status={status} />
-        <View style={styles.rowText}>
-          <Text style={styles.name} numberOfLines={2}>
-            {item.title}
-          </Text>
-          {detail !== "" && <Small>{detail}</Small>}
-          <Text style={[styles.status, { color: look[status].text }]}>{statusLine(item)}</Text>
-        </View>
-        <Icon name={{ ios: "chevron.right", android: "chevron_right" }} tint="#94a1ae" size={14} />
-      </Pressable>
-    </Link>
+    <Go to={{ pathname: "/item/[id]", params: { id: item.id } }} style={styles.row}>
+      <Hole status={status} />
+      <View style={styles.rowText}>
+        <Text style={styles.name} numberOfLines={2}>
+          {item.title}
+        </Text>
+        {detail !== "" && <Small>{detail}</Small>}
+        <Text style={[styles.status, { color: look[status].text }]}>{statusLine(item)}</Text>
+      </View>
+      <Icon name={{ ios: "chevron.right", android: "chevron_right" }} tint="#94a1ae" size={14} />
+    </Go>
   );
 }
 

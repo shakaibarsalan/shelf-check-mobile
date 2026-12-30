@@ -1,12 +1,12 @@
 import { FlashList } from "@shopify/flash-list";
 import { Image } from "expo-image";
-import { Link, Stack } from "expo-router";
+import { Stack } from "expo-router";
 import { memo, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import type { NoticeRow } from "../../../data/notices";
 import { useStore } from "../../../store";
 import { files } from "../../../store/live";
-import { Body, Small } from "../../../ui/parts";
+import { Body, Go, Small } from "../../../ui/parts";
 import { color, font } from "../../../ui/theme";
 import { useNotices } from "../../../ui/useNotices";
 import { dayOf, headline } from "../../../ui/words";
@@ -35,6 +35,7 @@ export default function Notices() {
         renderItem={({ item }) => <Row row={item} />}
         ItemSeparatorComponent={Line}
         contentInsetAdjustmentBehavior="automatic"
+        maintainVisibleContentPosition={{ disabled: true }}
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingBottom: 40 }}
@@ -52,26 +53,24 @@ const Line = () => <View style={styles.line} />;
 
 const Row = memo(function Row({ row }: { row: NoticeRow }) {
   return (
-    <Link href={{ pathname: "/notice/[id]", params: { id: row.id } }} asChild>
-      <Pressable accessibilityRole="link" style={({ pressed }) => [styles.row, pressed && { opacity: 0.6 }]}>
-        <Image
-          source={row.photo}
-          recyclingKey={row.id}
-          style={styles.photo}
-          contentFit="cover"
-          transition={120}
-          accessible={false}
-        />
-        <View style={{ flex: 1, gap: 3 }}>
-          <Text style={styles.title} numberOfLines={3}>
-            {headline(row.title)}
-          </Text>
-          <Small>
-            {dayOf(row.date)}, {row.agency}
-          </Small>
-        </View>
-      </Pressable>
-    </Link>
+    <Go to={{ pathname: "/notice/[id]", params: { id: row.id } }} style={styles.row}>
+      <Image
+        source={row.photo}
+        recyclingKey={row.id}
+        style={styles.photo}
+        contentFit="cover"
+        transition={120}
+        accessible={false}
+      />
+      <View style={{ flex: 1, gap: 3 }}>
+        <Text style={styles.title} numberOfLines={3}>
+          {headline(row.title)}
+        </Text>
+        <Small>
+          {dayOf(row.date)}, {row.agency}
+        </Small>
+      </View>
+    </Go>
   );
 });
 

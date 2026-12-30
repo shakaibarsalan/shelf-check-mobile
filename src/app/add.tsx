@@ -14,7 +14,7 @@ import about from "../../assets/data/about.json";
 import { readBarcode } from "../matching/codes";
 import { add, type Hint, look, useSend } from "../store";
 import { NoticeTag } from "../ui/NoticeTag";
-import { Button, Small } from "../ui/parts";
+import { Icon, Small } from "../ui/parts";
 import { color, font } from "../ui/theme";
 
 const EMPTY = { title: "", brand: "", model: "", barcode: "" };
@@ -58,10 +58,9 @@ export default function Add() {
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={60}>
       <Stack.Screen
         options={{
-          headerLeft: () => (
-            <Pressable accessibilityRole="button" onPress={() => router.back()} hitSlop={10} style={styles.cancel}>
-              <Text style={styles.cancelText}>Cancel</Text>
-            </Pressable>
+          headerLeft: () => <Corner label="Cancel" onPress={() => router.back()} />,
+          headerRight: () => (
+            <Corner label="Save" strong disabled={!typed.title.trim() || wrongCode || saving} onPress={save} />
           ),
         }}
       />
@@ -75,21 +74,21 @@ export default function Add() {
             label="What is it?"
             value={typed.title}
             onChangeText={set("title")}
-            placeholder="Car seat"
+            placeholder="A car seat, a kettle"
             autoFocus={!barcode}
           />
           <Field
             label="Brand"
             value={typed.brand}
             onChangeText={set("brand")}
-            placeholder="Britax"
+            placeholder="The name on the front"
             autoCorrect={false}
           />
           <Field
             label="Model number"
             value={typed.model}
             onChangeText={set("model")}
-            placeholder="E1A183F"
+            placeholder="On a label underneath"
             autoCapitalize="characters"
             autoCorrect={false}
           />
@@ -100,17 +99,19 @@ export default function Add() {
             placeholder="The digits under the bars"
             keyboardType="number-pad"
             last
-          />
+          >
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Scan the barcode"
+              onPress={() => router.push("/scan")}
+              hitSlop={8}
+              style={({ pressed }) => [styles.scan, pressed && { opacity: 0.6 }]}
+            >
+              <Icon name={{ ios: "barcode.viewfinder", android: "barcode_scanner" }} tint={color.blue} size={26} />
+            </Pressable>
+          </Field>
         </View>
         {wrongCode && <Small style={{ color: color.stop }}>These digits are not a complete barcode.</Small>}
-        <Button
-          label="Scan the barcode"
-          kind="quiet"
-          icon={{ ios: "barcode.viewfinder", android: "barcode_scanner" }}
-          onPress={() => router.push("/scan")}
-        />
-        <Button label="Keep it on my list" disabled={!typed.title.trim() || wrongCode || saving} onPress={save} />
-
         <View accessibilityLiveRegion="polite" style={{ gap: 12 }}>
           {hints?.map((hint) => (
             <NoticeTag
@@ -136,21 +137,66 @@ function nothingFits(code: boolean, typed: typeof EMPTY): string {
   return "No notice fits.";
 }
 
-function Field({ label, last, ...input }: TextInputProps & { label: string; last?: boolean }) {
+function Field({ label, last, children, ...input }: TextInputProps & { label: string; last?: boolean }) {
   return (
     <View style={[styles.field, last && { borderBottomWidth: 0 }]}>
-      <Text style={styles.label}>{label}</Text>
-      <TextInput accessibilityLabel={label} placeholderTextColor="#94a1ae" style={styles.input} {...input} />
+      <View style={{ flex: 1 }}>
+        <Text style={styles.label}>{label}</Text>
+        <TextInput accessibilityLabel={label} placeholderTextColor="#75838f" style={styles.input} {...input} />
+      </View>
+      {children}
     </View>
+  );
+}
+
+function Corner({
+  label,
+  strong,
+  ...rest
+}: {
+  label: string;
+  strong?: boolean;
+  disabled?: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!rest.disabled }}
+      hitSlop={10}
+      style={styles.corner}
+      {...rest}
+    >
+      <Text style={[styles.cornerText, strong && { fontFamily: font.bold }, rest.disabled && { color: "#8996a3" }]}>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 14, paddingBottom: 60 },
   form: { backgroundColor: color.card, borderRadius: 18, paddingHorizontal: 16 },
-  field: { borderBottomWidth: 1, borderBottomColor: color.line, paddingTop: 11, paddingBottom: 9 },
-  cancel: { paddingHorizontal: 8 },
-  cancelText: { fontFamily: font.medium, fontSize: 16, color: color.blue },
+  field: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: color.line,
+    paddingTop: 11,
+    paddingBottom: 9,
+  },
+  corner: { paddingHorizontal: 8 },
+  cornerText: { fontFamily: font.medium, fontSize: 16, color: color.blue },
+  scan: {
+    width: 48,
+    height: 48,
+    borderRadius: 12,
+    backgroundColor: color.page,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   label: { fontFamily: font.medium, fontSize: 13, color: color.soft },
   input: { fontSize: 18, color: color.ink, paddingVertical: 4 },
 });

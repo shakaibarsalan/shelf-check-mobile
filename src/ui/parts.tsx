@@ -1,3 +1,4 @@
+import { type Href, router } from "expo-router";
 import { SymbolView, type SymbolViewProps } from "expo-symbols";
 import type { ReactNode } from "react";
 import {
@@ -62,6 +63,19 @@ export function Button({ label, icon, kind = "main", style, disabled, ...rest }:
     >
       {icon && <Icon name={icon} tint={ink} size={19} />}
       <Text style={[styles.buttonText, { color: ink }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** A row or a card that leads to another screen. */
+export function Go({ to, style, children }: { to: Href; style?: StyleProp<ViewStyle>; children: ReactNode }) {
+  return (
+    <Pressable
+      accessibilityRole="link"
+      onPress={() => router.push(to)}
+      style={({ pressed }) => [style, pressed && styles.pressed]}
+    >
+      {children}
     </Pressable>
   );
 }

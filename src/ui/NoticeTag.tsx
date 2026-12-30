@@ -1,10 +1,9 @@
-import { Link } from "expo-router";
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import type { Status } from "../data/home";
 import type { NoticeRow } from "../data/notices";
 import type { Level } from "../matching/compare";
-import { Hole, Small } from "./parts";
+import { Go, Hole, Small } from "./parts";
 import { color, font, look } from "./theme";
 import { dayOf, headline, levelWords } from "./words";
 
@@ -24,15 +23,13 @@ export function NoticeTag({ notice, level, status, children }: Props) {
         <Hole status={status} size={26} />
         <Text style={[styles.level, { color: tone.text }]}>{levelWords[level]}</Text>
       </View>
-      <Link href={{ pathname: "/notice/[id]", params: { id: notice.id } }} asChild>
-        <Pressable accessibilityRole="link" style={({ pressed }) => [styles.body, pressed && { opacity: 0.6 }]}>
-          <Text style={styles.title}>{headline(notice.title)}</Text>
-          <Small>
-            {dayOf(notice.date)}, {notice.agency}
-          </Small>
-          <Text style={styles.read}>Read the notice</Text>
-        </Pressable>
-      </Link>
+      <Go to={{ pathname: "/notice/[id]", params: { id: notice.id } }} style={styles.body}>
+        <Text style={styles.title}>{headline(notice.title)}</Text>
+        <Small>
+          {dayOf(notice.date)}, {notice.agency}
+        </Small>
+        <Text style={styles.read}>Read the notice</Text>
+      </Go>
       {children && <View style={styles.foot}>{children}</View>}
     </View>
   );

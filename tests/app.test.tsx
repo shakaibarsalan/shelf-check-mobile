@@ -69,7 +69,7 @@ test("typing a thing in shows the notice before it is saved, and the list shows 
   expect(await screen.findByText("The notice lists this model")).toBeOnTheScreen();
   expect(await allItems(phone.files as Files)).toHaveLength(0);
 
-  await fireEvent.press(screen.getByRole("button", { name: "Keep it on my list" }));
+  await fireEvent.press(screen.getByRole("button", { name: "Save" }));
   expect(await screen.findByText("Recalled, the model is listed")).toBeOnTheScreen();
   expect(screen.getByText("1 thing, 1 recalled")).toBeOnTheScreen();
 });
@@ -111,7 +111,7 @@ test("an incomplete barcode cannot be saved", async () => {
   await fireEvent.changeText(await screen.findByLabelText("What is it?"), "Fan");
   await fireEvent.changeText(screen.getByLabelText("Barcode"), "8400596149");
   expect(screen.getByText("These digits are not a complete barcode.")).toBeOnTheScreen();
-  expect(screen.getByRole("button", { name: "Keep it on my list" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
 });
 
 test("the answer on a notice changes how the thing stands, and can be taken back", async () => {
