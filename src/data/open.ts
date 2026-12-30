@@ -13,7 +13,7 @@ export async function openFiles(): Promise<Files> {
   await home.execAsync("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
   await home.execAsync(HOME_SCHEMA);
 
-  const name = `notices-${about.newest}.db`;
+  const name = `notices-${about.version}.db`;
   await importDatabaseFromAssetAsync(name, { assetId: require("../../assets/data/notices.db") });
   const notices = await openDatabaseAsync(name);
   await notices.execAsync("PRAGMA journal_mode = WAL;");

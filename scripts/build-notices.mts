@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { gunzipSync } from "node:zlib";
@@ -44,8 +45,10 @@ db.exec("INSERT INTO notice_index (notice_index) VALUES ('optimize')");
 db.exec("VACUUM");
 db.close();
 
+// The phone keeps a copy under this name, so any change to the file, also to its tables, brings a new copy.
+const version = createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 10);
 const count = recalls.length;
 const withBarcode = recalls.filter((r) => r.barcodes.length).length;
 const newest = String(recalls.at(-1)?.date).slice(0, 10);
-writeFileSync("assets/data/about.json", `${JSON.stringify({ newest, count, withBarcode }, null, 2)}\n`);
+writeFileSync("assets/data/about.json", `${JSON.stringify({ version, newest, count, withBarcode }, null, 2)}\n`);
 console.log(`${recalls.length} notices up to ${newest}, ${(statSync(file).size / 1e6).toFixed(1)} MB`);
