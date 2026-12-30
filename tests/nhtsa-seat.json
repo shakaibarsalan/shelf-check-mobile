@@ -1,0 +1,21 @@
+[
+  {
+    "report_received_date": "2026-08-20T00:00:00.000",
+    "nhtsa_id": "26C006000",
+    "recall_link": {
+      "url": "https://www.nhtsa.gov/recalls?nhtsaId=26C006000",
+      "description": "Go to Recall"
+    },
+    "manufacturer": "Britax Child Safety, Inc.",
+    "subject": "Child Seat Carrying Handle May Detach",
+    "component": "CHILD SEAT",
+    "recall_type": "Child Seat",
+    "potentially_affected": "114660",
+    "defect_summary": "Britax Child Safety, Inc. (Britax) is recalling certain B-Safe Gen 2, B-Safe Gen 2 Flexfit, B-Safe Gen 2 Flexfit Plus, B-Safe 35,  B-Safe Ultra, and Endeavours child seats. Please refer to Britax's recall report for the specific models. A screw in the child seat carrying handle may come loose, causing the handle to partially detach.",
+    "consequence_summary": "A child may fall after a partial detachment, increasing the risk of injury.",
+    "corrective_action": "Britax will mail owners retention clips with installation instructions, free of charge. Owner notification letters were mailed September 30, 2026. Owners may contact Britax customer service at 888-427-4829.",
+    "fire_risk_when_parked": "No",
+    "do_not_drive": "No",
+    "completion_rate": "0.00"
+  }
+]
