@@ -60,13 +60,13 @@ test("without a connection nothing changes", async () => {
 });
 
 test("stopped between saving and comparing, the next refresh catches up", async () => {
-  await saveNotices(
-    files.notices,
-    december.map((n) => fromCpsc(n as never)),
-  );
+  await saveNotices(files.notices, [
+    ...december.map((n) => fromCpsc(n as never)),
+    ...seats.map((n) => fromNhtsa(n as never)),
+  ]);
   // The phone stops the app here. Later nothing is new any more, and the saw blade must still be found.
   const later = await refresh(files, agencies());
-  expect(later.notices).toBe(1);
+  expect(later.notices).toBe(0);
   expect(later.found.map((f) => f.noticeId)).toEqual(["cpsc-27141"]);
 });
 

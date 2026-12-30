@@ -52,6 +52,14 @@ test("something else stays something else when the same notice is compared again
   expect(statusOf((await only(files)).matches)).toBe("clear");
 });
 
+test("after an app update the things at home are compared with the notices in the new file", async () => {
+  const files = await emptyFiles();
+  await addItem(files, saw);
+  await saveNotices(files.notices, [blades]);
+  await checkEverything(files);
+  expect((await only(files)).matches.map((m) => m.notice.id)).toEqual([blades._id]);
+});
+
 test("a corrected notice that now lists the model asks again", async () => {
   const files = await emptyFiles();
   await saveNotices(files.notices, [{ ...blades, models: [] }]);

@@ -1,3 +1,4 @@
+import * as Haptics from "expo-haptics";
 import { act, fireEvent, renderRouter, screen, waitFor } from "expo-router/testing-library";
 import type { Files } from "../src/data/db";
 import { addItem, allItems } from "../src/data/home";
@@ -94,6 +95,7 @@ test("a scanned barcode lands in the form, next to what was typed before", async
     for (const data of ["0840059614923", "0840059614922", "0840059614922", "0840059614922"]) phone.scan?.({ data });
   });
   await waitFor(() => expect(screen).toHavePathname("/add"));
+  expect(Haptics.notificationAsync).toHaveBeenCalledTimes(1);
   expect(screen.getByLabelText("Barcode").props.value).toBe("840059614922");
   expect(screen.getByLabelText("What is it?").props.value).toBe("Ceiling fan");
   expect(await screen.findByText("The notice lists this barcode")).toBeOnTheScreen();
