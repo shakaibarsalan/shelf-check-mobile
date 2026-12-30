@@ -67,11 +67,20 @@ export function Button({ label, icon, kind = "main", style, disabled, ...rest }:
   );
 }
 
+interface GoProps {
+  to: Href;
+  /** What a screen reader reads, when the texts inside are not enough or too many. */
+  says?: string;
+  style?: StyleProp<ViewStyle>;
+  children: ReactNode;
+}
+
 /** A row or a card that leads to another screen. */
-export function Go({ to, style, children }: { to: Href; style?: StyleProp<ViewStyle>; children: ReactNode }) {
+export function Go({ to, says, style, children }: GoProps) {
   return (
     <Pressable
       accessibilityRole="link"
+      accessibilityLabel={says}
       onPress={() => router.push(to)}
       style={({ pressed }) => [style, pressed && styles.pressed]}
     >
@@ -85,6 +94,8 @@ export function Hole({ status, size = 34 }: { status: Status; size?: number }) {
   const { mark, glyph } = look[status];
   return (
     <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
       style={{
         width: size,
         height: size,

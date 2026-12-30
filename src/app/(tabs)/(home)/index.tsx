@@ -57,7 +57,11 @@ function Row({ item }: { item: Item }) {
   const status = statusOf(item.matches);
   const detail = [item.brand, item.model].filter(Boolean).join(" ");
   return (
-    <Go to={{ pathname: "/item/[id]", params: { id: item.id } }} style={styles.row}>
+    <Go
+      to={{ pathname: "/item/[id]", params: { id: item.id } }}
+      says={[item.title, item.brand, item.model, statusLine(item)].filter(Boolean).join(", ")}
+      style={styles.row}
+    >
       <Hole status={status} />
       <View style={styles.rowText}>
         <Text style={styles.name} numberOfLines={2}>
