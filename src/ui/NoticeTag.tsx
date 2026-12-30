@@ -37,10 +37,10 @@ export function NoticeTag({ notice, level, status, children }: Props) {
 
 const styles = StyleSheet.create({
   tag: { backgroundColor: color.card, borderRadius: 18, overflow: "hidden" },
-  top: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 14, paddingVertical: 11 },
+  top: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 11 },
   level: { fontFamily: font.semi, fontSize: 15, flexShrink: 1 },
   body: { padding: 16, gap: 5 },
   title: { fontFamily: font.semi, fontSize: 17, lineHeight: 22, color: color.ink },
   read: { fontFamily: font.semi, fontSize: 15, color: color.blue, marginTop: 4 },
-  foot: { borderTopWidth: 1, borderTopColor: color.line, padding: 14, gap: 10 },
+  foot: { borderTopWidth: 1, borderTopColor: color.line, padding: 16, gap: 10 },
 });

@@ -1,6 +1,7 @@
 import { type BarcodeType, CameraView, useCameraPermissions } from "expo-camera";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import { useRef } from "react";
 import { Linking, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -31,6 +32,7 @@ export default function Scan() {
   const mayAsk = !permission.granted && permission.canAskAgain;
   return (
     <View style={styles.page}>
+      <StatusBar style="light" />
       {permission.granted ? (
         <CameraView
           style={StyleSheet.absoluteFill}
@@ -40,21 +42,22 @@ export default function Scan() {
         />
       ) : null}
       <View style={[styles.over, { paddingTop: top + 28, paddingBottom: bottom + 20 }]}>
-        <Text style={styles.title}>
-          {permission.granted
-            ? "Hold the barcode inside the frame"
-            : mayAsk
-              ? "The camera reads the barcode, and nothing else"
-              : "The camera is switched off for this app"}
-        </Text>
         {permission.granted ? (
-          <View style={styles.frame} />
+          <>
+            <Text style={styles.title}>Hold the barcode inside the frame</Text>
+            <View style={styles.frame} />
+          </>
         ) : (
-          <Text style={styles.text}>
-            {mayAsk
-              ? "No picture is taken or sent anywhere. Only the number is kept."
-              : "Switch it on in the settings, or type the number that is printed under the bars."}
-          </Text>
+          <View style={{ gap: 12 }}>
+            <Text style={styles.title}>
+              {mayAsk ? "The camera reads the barcode, and nothing else" : "The camera is switched off for this app"}
+            </Text>
+            <Text style={styles.text}>
+              {mayAsk
+                ? "No picture is taken or sent anywhere. Only the number is kept."
+                : "Switch it on in the settings, or type the number that is printed under the bars."}
+            </Text>
+          </View>
         )}
         <View style={{ gap: 10 }}>
           {!permission.granted && (

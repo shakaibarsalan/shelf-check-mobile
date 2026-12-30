@@ -1,4 +1,4 @@
-import { Redirect } from "expo-router";
+import { Redirect, Stack } from "expo-router";
 import { useState } from "react";
 import { ScrollView } from "react-native";
 import { at, report } from "../../evals/score";
@@ -40,6 +40,7 @@ export default function Measure() {
 
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16, gap: 12 }}>
+      <Stack.Screen options={{ title: "Measurements" }} />
       <Button label="Measure" disabled={busy} onPress={run} />
       {lines.map((line) => (
         <Body key={line}>{line}</Body>
