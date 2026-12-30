@@ -39,8 +39,16 @@ jest.mock("expo-notifications", () => ({
 const open = async (url: string) => {
   await renderRouter("./src/app", { initialUrl: url });
 };
+const press = async (name: string) => {
+  await fireEvent.press(await screen.findByRole("button", { name }));
+};
+const type = async (label: string, text: string) => {
+  await fireEvent.changeText(await screen.findByLabelText(label), text);
+};
 
 beforeEach(async () => {
+  // The files answer in their own time, as on a phone, so not every change on the screen comes from a step in a test.
+  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: false });
   // The store opens its files once and keeps them, so each test clears the same home.
   phone.files ??= await shippedFiles();
   await phone.files.home.execAsync("DELETE FROM items; DELETE FROM settings;");
@@ -62,23 +70,23 @@ test("an empty home says what the app is for", async () => {
 
 test("typing a thing in shows the notice before it is saved, and the list shows it after", async () => {
   await open("/");
-  await fireEvent.press(await screen.findByRole("button", { name: "Type it in" }));
-  await fireEvent.changeText(await screen.findByLabelText("What is it?"), "Saw blade");
-  await fireEvent.changeText(screen.getByLabelText("Brand"), "DeWalt");
-  await fireEvent.changeText(screen.getByLabelText("Model number"), "dwa-11060");
+  await press("Type it in");
+  await type("What is it?", "Saw blade");
+  await type("Brand", "DeWalt");
+  await type("Model number", "dwa-11060");
   expect(await screen.findByText("The notice lists this model")).toBeOnTheScreen();
   expect(await allItems(phone.files as Files)).toHaveLength(0);
 
-  await fireEvent.press(screen.getByRole("button", { name: "Save" }));
+  await press("Save");
   expect(await screen.findByText("Recalled, the model is listed")).toBeOnTheScreen();
   expect(screen.getByText("1 thing, 1 recalled")).toBeOnTheScreen();
 });
 
 test("a scanned barcode lands in the form, next to what was typed before", async () => {
   await open("/");
-  await fireEvent.press(await screen.findByRole("button", { name: "Type it in" }));
-  await fireEvent.changeText(await screen.findByLabelText("What is it?"), "Ceiling fan");
-  await fireEvent.press(screen.getByRole("button", { name: "Scan the barcode" }));
+  await press("Type it in");
+  await type("What is it?", "Ceiling fan");
+  await press("Scan the barcode");
   await waitFor(() => expect(phone.scan).not.toBeNull());
 
   // One bad read, then the same good one several times, as a camera does.
@@ -96,7 +104,7 @@ test("without the camera the app says why it asks, and typing still works", asyn
   await open("/scan");
   expect(await screen.findByRole("button", { name: "Use the camera" })).toBeOnTheScreen();
   expect(phone.scan).toBeNull();
-  await fireEvent.press(screen.getByRole("button", { name: "Type the number instead" }));
+  await press("Type the number instead");
   await waitFor(() => expect(screen).toHavePathname("/add"));
 });
 
@@ -108,8 +116,8 @@ test("a camera that was refused for good leads to the settings", async () => {
 
 test("an incomplete barcode cannot be saved", async () => {
   await open("/add");
-  await fireEvent.changeText(await screen.findByLabelText("What is it?"), "Fan");
-  await fireEvent.changeText(screen.getByLabelText("Barcode"), "8400596149");
+  await type("What is it?", "Fan");
+  await type("Barcode", "8400596149");
   expect(screen.getByText("These digits are not a complete barcode.")).toBeOnTheScreen();
   expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
 });
@@ -118,10 +126,10 @@ test("the answer on a notice changes how the thing stands, and can be taken back
   const id = await addItem(phone.files as Files, { title: "Blender", brand: "Nutribullet" });
   await open(`/item/${id}`);
   expect(await screen.findByText("1 notice to look at")).toBeOnTheScreen();
-  await fireEvent.press(screen.getByRole("button", { name: "Something else" }));
+  await press("Something else");
   expect(await screen.findByText("No notice fits")).toBeOnTheScreen();
-  await fireEvent.press(screen.getByRole("button", { name: "Undo" }));
-  await fireEvent.press(await screen.findByRole("button", { name: "Yes, this one" }));
+  await press("Undo");
+  await press("Yes, this one");
   expect(await screen.findByText("Recalled, you said it is this one")).toBeOnTheScreen();
 });
 
@@ -153,7 +161,7 @@ test("without internet the list is there and says how old the notices are", asyn
   }
 });
 
-test("the notices can be searched and opened", async () => {
+test("a notice says what is wrong and what to do", async () => {
   await open("/notice/cpsc-27122");
   expect(await screen.findByText(/Capital Brands Recalls About 31.5 Million/)).toBeOnTheScreen();
   expect(screen.getByText("What to do")).toBeOnTheScreen();
