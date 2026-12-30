@@ -12,10 +12,18 @@ import { color, font, look } from "../../../ui/theme";
 import { dayOf, statusLine, summary, whenOf } from "../../../ui/words";
 
 export default function AtHome() {
-  const { ready, items, checking } = useStore((s) => s.home);
+  const { ready, items } = useStore((s) => s.home);
+  // Only for a pull. The check at the start says so in words at the bottom, without a wheel over the buttons.
+  const [pulled, setPulled] = useState(false);
   const send = useSend();
   const sorted = useMemo(() => inOrder(items), [items]);
   if (!ready) return null;
+
+  const pull = async () => {
+    setPulled(true);
+    await send(check());
+    setPulled(false);
+  };
 
   return (
     <FlashList
@@ -27,9 +35,7 @@ export default function AtHome() {
       // A new thing goes on top and must be seen. The default would keep the old rows still and hide it.
       maintainVisibleContentPosition={{ disabled: true }}
       contentContainerStyle={styles.list}
-      refreshControl={
-        <RefreshControl refreshing={checking} onRefresh={() => void send(check())} tintColor={color.blue} />
-      }
+      refreshControl={<RefreshControl refreshing={pulled} onRefresh={pull} tintColor={color.blue} />}
       ListHeaderComponent={
         <View style={styles.head}>
           {items.length > 0 && <Body style={{ color: color.soft }}>{summary(items)}</Body>}

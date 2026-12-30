@@ -204,5 +204,5 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   label: { fontFamily: font.medium, fontSize: 13, color: color.soft },
-  input: { fontSize: 18, color: color.ink, paddingVertical: 4 },
+  input: { fontSize: 18, color: color.ink, paddingVertical: 4, paddingHorizontal: 0 },
 });
